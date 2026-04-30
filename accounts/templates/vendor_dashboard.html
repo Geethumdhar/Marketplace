@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+customer
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="fw-bold">Vendor Dashboard</h2>
+<p>Welcome {{ user.username }}</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h6>Total Services</h6>
+            <h3>{{ total_services }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h6>Total Bookings</h6>
+            <h3>{{ total_bookings }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow">
+            <h6>Total Earnings</h6>
+            <h3>₹{{ total_earnings }}</h3>
+        </div>
+    </div>
+
+</div>
+
+
+<h4 class="mt-5">My Services</h4>
+
+<div class="row">
+    {% for service in services %}
+    <div class="col-md-4 mb-3">
+        <div class="card p-3 shadow-sm">
+
+            <h5>{{ service.title }}</h5>
+            <p>₹{{ service.price }}</p>
+
+            <a href="/edit_service/{{ service.id }}/" class="btn btn-warning btn-sm">Edit</a>
+            <a href="/delete_service/{{ service.id }}/" class="btn btn-danger btn-sm">Delete</a>
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+<h4 class="mt-5">Recent Bookings</h4>
+
+<table class="table">
+    <tr>
+        <th>Service</th>
+        <th>Customer</th>
+        <th>Status</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.service.title }}</td>
+        <td>{{ booking.customer.username }}</td>
+        <td>{{ booking.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<td>
+
+    {% if booking.status == "pending" %}
+        <a href="/accept_booking/{{ booking.id }}" class="btn btn-success btn-sm">
+            Accept
+        </a>
+
+        <a href="/reject_booking'/{{ booking.id }}" class="btn btn-danger btn-sm">
+            Reject
+        </a>
+
+    {% elif booking.status == "accepted" %}
+        <span class="badge bg-info">Accepted</span>
+
+    {% elif booking.status == "confirmed" %}
+        <span class="badge bg-success">Paid</span>
+
+    {% elif booking.status == "cancelled" %}
+        <span class="badge bg-danger">Rejected</span>
+    {% endif %}
+
+</td>
+
+</div>
+
+{% endblock %}
+
+

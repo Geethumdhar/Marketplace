@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+book service
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h3 class="fw-bold">Book Service</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Select Date</label>
+    <input type="date" name="date" class="form-control mb-3" required>
+
+    <label>Select Time</label>
+    <input type="time" name="time" class="form-control mb-3" required>
+
+    <button class="btn btn-primary w-100">Confirm Booking</button>
+
+</form>
+
+</div>
+
+
+{% endblock %}

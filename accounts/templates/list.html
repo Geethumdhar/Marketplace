@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3 class="mb-4 fw-bold">Popular Services</h3>
+
+<form method="GET" action="/service_list" class="search-container">
+
+    <div class="location-box">
+        <input type="text" name="location" placeholder="Enter your location">
+    </div>
+
+    <div class="search-box">
+        <input type="text" name="q" placeholder="Search for services...">
+    </div>
+
+    
+
+    <button class="btn btn-primary search-btn">
+        Search
+    </button>
+
+</form>
+<br>
+
+{% if request.GET.q or request.GET.location %}
+    <p class="text-muted">
+        Showing results for 
+        <strong>{{ request.GET.q }}</strong> 
+        in 
+        <strong>{{ request.GET.location }}</strong>
+    </p>
+{% endif %}
+
+<div class="row">
+
+{% for service in services %}
+<div class="col-md-4 mb-4">
+
+    <div class="service-card">
+
+         {% if service.img %}
+            <img src="/media/{{service.img}}" class="card-img-top service-img">
+        {% else %}
+            <img src="/static/default.jpg" class="card-img-top service-img">
+        {% endif %}
+
+        <div class="p-3">
+
+            <h5>{{ service.title }}</h5>
+             {% if service.vendor %}
+                <a href="{% url 'vendor_profile' service.vendor.id %}">
+                {{ service.vendor.username }}
+                </a>
+                {% endif %}
+
+            <p class="text-muted small">{{ service.description|truncatewords:12 }}</p>
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <span class="fw-bold">₹{{ service.price }}</span>
+                <br>
+
+                <a href="/service/{{service.id }}" class="btn btn-primary btn-sm">
+                    View Details
+                </a>
+
+                <a href="/book_service/{{ service.id }}/" class="btn btn-primary btn-sm">
+                    Book
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

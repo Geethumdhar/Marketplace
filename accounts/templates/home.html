@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-md-6">
+
+                <h1 class="hero-title">
+                    Home services at your doorstep
+                </h1>
+
+                <p class="hero-subtext">
+                    Book trusted professionals for cleaning, plumbing, electrical and more
+                </p>
+
+                <!-- SEARCH BOX -->
+                <div class="search-container">
+
+                    <!-- LOCATION -->
+                    <div class="location-box">
+                        <input type="text" id="locationInput" placeholder="Enter your location">
+                    </div>
+
+                    <!-- SERVICE SEARCH -->
+                    <div class="search-box">
+                        <input type="text" id="serviceInput" placeholder="Search for services...">
+                    </div>
+
+                    <button class="btn btn-primary search-btn">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+            
+            <div class="col-md-6 text-center">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" 
+                     class="hero-img">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- CATEGORIES -->
+<div class="row mt-5">
+
+    {% for category in categories %}
+    <div class="col-md-3 text-center mb-4">
+        <div class="category-card p-3">
+            <h6>{{ category }}</h6>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+<section class="why-section text-center">
+
+    <h2 class="fw-bold">Why Choose ServiceHub?</h2>
+    <p class="text-muted mb-5">Everything you need for seamless service booking</p>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="feature-card">
+                <div class="icon-box">🔍</div>
+                <h5>Easy Discovery</h5>
+                <p>Browse hundreds of verified service providers in your area</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="feature-card">
+                <div class="icon-box">🛡️</div>
+                <h5>Secure Payments</h5>
+                <p>Safe and encrypted payment processing for all transactions</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="feature-card">
+                <div class="icon-box">⏱️</div>
+                <h5>Real-time Updates</h5>
+                <p>Get instant notifications about your bookings</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="feature-card">
+                <div class="icon-box">⭐</div>
+                <h5>Quality Guaranteed</h5>
+                <p>All vendors are verified and rated by our users</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="services-section">
+
+    <h2 class="fw-bold text-center">Popular Services</h2>
+    <p class="text-muted text-center mb-5">Explore our most requested service categories</p>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+            <div class="service-card-premium">
+
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952" />
+
+                <div class="p-3">
+                    <h5>Home Cleaning</h5>
+                    <p class="text-muted">124 providers</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="service-card-premium">
+
+                <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7" />
+
+                <div class="p-3">
+                    <h5>Plumbing</h5>
+                    <p class="text-muted">89 providers</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="service-card-premium">
+
+                <img src="https://tse3.mm.bing.net/th/id/OIP.8FiAuQb7bmLFCowEuXs_OwHaEO?rs=1&pid=ImgDetMain&o=7&rm=3" />
+
+                <div class="p-3">
+                    <h5>Photography</h5>
+                    <p class="text-muted">56 providers</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="service-card-premium">
+
+                <img src="https://www.europapark.de/sites/default/files/media_image/2024-01/Confertainment_Firmenfeier.jpg" />
+
+                <div class="p-3">
+                    <h5>Event Mangement</h5>
+                    <p class="text-muted">89 providers</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<a href="/service_list/" class="btn btn-outline-primary btn-sm" >View All</a>
+
+<footer class="footer-section">
+
+    <div class="row">
+
+        <div class="col-md-3">
+            <h5 style="color:blue"> ServiceHub </h5>
+            <p>Your trusted marketplace for professional services</p>
+        </div>
+
+        <div class="col-md-3">
+            <h6>For Customers</h6>
+            <p>Browse Services</p>
+            <p>How It Works</p>
+            <p>Safety</p>
+        </div>
+
+        <div class="col-md-3">
+            <h6>For Vendors</h6>
+            <p>Become a Vendor</p>
+            <p>Pricing</p>
+            <p>Resources</p>
+        </div>
+
+        <div class="col-md-3">
+            <h6>Company</h6>
+            <p>About Us</p>
+            <p>Contact</p>
+            <p>Privacy Policy</p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="text-center">© 2026 ServiceHub. All rights reserved.</p>
+
+</footer>
+
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+SIGNUP
+{% endblock %}
+
+{% block content %}
+<h2> SIGNUP </h2>
+
+<form class="fm" action="/signup/" method="post">
+    {% csrf_token %}
+
+     <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <input type="email" name="email" placeholder="Email">
+    
+
+    <select name="role" required>
+        <option value="">Select Role</option>
+        <option value="customer">Customer</option>
+        <option value="vendor">Vendor</option>
+        <option value="admin">Admin</option>
+    </select>
+
+    <button type="submit">Sign Up</button>
+</form>
+{% endblock %}
+
+

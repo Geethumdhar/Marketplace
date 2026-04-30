@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="fw-bold">Admin Dashboard</h2>
+<p class="text-muted">Platform overview and analytics</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+        <div class="card p-3 shadow">
+            <h6>Total Users</h6>
+            <h3>{{ total_users }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 shadow">
+            <h6>Active Services</h6>
+            <h3>{{ total_services }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-6 mt-3">
+        <div class="card p-3 shadow">
+            <h6>Total Revenue</h6>
+            <h3>₹{{ total_revenue }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-6 mt-3">
+        <div class="card p-3 shadow">
+            <h6>Booking Rate</h6>
+            <h3>{{ booking_rate }}%</h3>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="card p-4 mt-5 shadow">
+    <h5>Revenue Trend</h5>
+    <canvas id="lineChart"></canvas>
+</div>
+
+
+<div class="card p-4 mt-5 shadow">
+    <h5>Booking Status Distribution</h5>
+    <canvas id="pieChart"></canvas>
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+
+new Chart(document.getElementById("lineChart"), {
+    type: 'line',
+    data: {
+        labels: ["Jan","Feb","Mar","Apr","May","Jun"],
+        datasets: [{
+            label: "Revenue",
+            data: [40000, 38000, 50000, 47000, 60000, 72000],
+            fill: true,
+            tension: 0.4
+        }]
+    }
+});
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+const pending = JSON.parse(document.getElementById('pending-data').textContent);
+const confirmed = JSON.parse(document.getElementById('confirmed-data').textContent);
+const cancelled = JSON.parse(document.getElementById('cancelled-data').textContent);
+
+const ctx = document.getElementById("pieChart").getContext("2d");
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ["Pending", "Confirmed", "Cancelled"],
+        datasets: [{
+            data: [pending, confirmed, cancelled],
+            backgroundColor: [
+                "#facc15",   // yellow
+                "#22c55e",   // green
+                "#ef4444"    // red
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'bottom'
+            }
+        }
+    }
+});
+
+</script>
+
+
+{% endblock %}
+
+
+
+
+
+

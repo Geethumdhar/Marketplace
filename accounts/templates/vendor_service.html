@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+SIGNUP
+{% endblock %}
+
+{% block content %}
+<h2>My Services</h2>
+
+{% for service in services %}
+    <div>
+        <h4>{{ service.title }}</h4>
+        <p>₹{{ service.price }}</p>
+
+        {% if service.img %}
+            <img src="{{ pics.img.url }}" width="150">
+        {% endif %}
+    </div>
+{% endfor %}
+
+{% endblock %}

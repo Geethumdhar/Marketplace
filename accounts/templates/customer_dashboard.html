@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+customer
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="fw-bold">Customer Dashboard</h2>
+<p>Welcome {{ user.username }}</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+        <div class="card p-3 shadow">
+            <h6>Total Bookings</h6>
+            <h3>{{ total_bookings }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 shadow">
+            <h6>Active Bookings</h6>
+            <h3>{{ active_bookings }}</h3>
+        </div>
+    </div>
+
+</div>
+
+
+<h4 class="mt-5">My Bookings</h4>
+
+<table class="table">
+    <tr>
+        <th>Service</th>
+        <th>Vendor</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.service.title }}</td>
+        <td>{{ booking.service.vendor.username }}</td>
+        <td>{{ booking.status }}</td>
+
+        <td>
+
+         {% if booking.status == "pending" %}
+           <a href="/cancel_booking/{{booking.id }}" class="btn btn-danger btn-sm">
+             Cancel
+           </a>
+         {% endif %}
+
+         {% if booking.status == "accepted" and not booking.is_paid %}
+           <a href="/payment/{{ booking.id }}" class="btn btn-success btn-sm">
+            Pay
+           </a>
+          {% endif %}
+
+         {% if not booking.is_paid %}
+           <a href="/payment/{{ booking.id }}" class="btn btn-success btn-sm">
+             Pay
+           </a>
+         {% else %}
+           <span class="badge bg-success">Paid</span>
+         {% endif %}
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+
+
+{% endblock %}
